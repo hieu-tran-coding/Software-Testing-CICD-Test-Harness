@@ -77,8 +77,10 @@ Tại file [`tests/api/api.test.js`](https://github.com/thu2005/realworld/blob/c
 **Bước 1:** Thêm hàm vào cuối file [`lib.js`](https://github.com/thu2005/realworld/blob/ci-github-actions/lib.js):
 ```javascript
 function formatArticleSlug(title) {
-  if (!title) return ''
-  return String(title).toLowerCase().trim().replace(/\s+/g, '-')
+  if (title === null) return ''
+  if (typeof title !== 'string') return ''
+  if (!title.trim()) return ''
+  return title.trim().toLowerCase().replace(/\s+/g, '-')
 }
 exports.formatArticleSlug = formatArticleSlug
 ```
@@ -110,9 +112,10 @@ exports.formatArticleSlug = formatArticleSlug
 **Trả lời:** Hoàn toàn được! Workflow `.github/workflows/ci.yml` của nhóm đã được cấu hình sự kiện `workflow_dispatch`.  
 👉 **Cách thực hiện:** Vào tab **Actions** $\rightarrow$ chọn workflow **CI Pipeline** ở cột bên trái $\rightarrow$ bấm nút **Run workflow** $\rightarrow$ chọn nhánh và bấm **Run workflow**.
 
-### Q3: Tôi xem báo cáo độ bao phủ Code Coverage và tệp JUnit XML ở đâu trên GitHub Actions?
+### Q3: Tôi xem báo cáo độ bao phủ Code Coverage và tải tệp JUnit XML ở đâu trên GitHub Actions?
 **Trả lời:**
-1. Vào tab **Actions** $\rightarrow$ chọn lượt chạy vừa hoàn thành.
-2. Cuộn chuột xuống cuối trang:
-   - **Bảng tóm tắt trực quan:** Nằm ở mục **Jest Unit Test & Coverage Summary** (hiển thị trực tiếp bảng tỷ lệ Statements, Branches, Functions, Lines).
-   - **Tệp báo cáo chuẩn hóa:** Nằm ở mục **Artifacts** (bạn có thể tải file zip `unit-test-report`, `api-test-report`, hoặc `coverage-report`).
+1. Đảm bảo bạn đã **đăng nhập tài khoản GitHub** trên trình duyệt (nếu chưa đăng nhập, GitHub sẽ không cho phép bấm tải Artifacts).
+2. Vào tab **Actions** $\rightarrow$ bấm vào tiêu đề lượt chạy đã hoàn thành (nên mở lượt chạy Pass cuối cùng sau **Bài 3 - Bước B**) $\rightarrow$ chắc chắn đang đứng ở mục **Summary** ở thanh menu bên trái.
+3. Cuộn chuột xuống cuối trang:
+   - **Bảng tóm tắt trực quan:** Nằm ở mục **Jest Unit Test & Coverage Summary** (hiển thị tỷ lệ Statements, Branches, Functions, Lines).
+   - **Tệp báo cáo XML chuẩn hóa:** Nằm ở mục **Artifacts** dưới cùng trang Summary. Bấm tải **`unit-test-report`** rồi giải nén để lấy `jest-unit.xml`, bấm tải **`api-test-report`** rồi giải nén để lấy `jest-api.xml` (chi tiết cấu trúc đóng gói nộp bài xem tại mục *Quy định Đóng gói & Nộp bài Thực hành* trong [`README.md`](./README.md)).
