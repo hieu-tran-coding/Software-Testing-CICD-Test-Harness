@@ -31,7 +31,7 @@ Nếu bất kỳ chỉ số nào (Statements, Branches, Functions, Lines) bị r
 
 ## 🎯 2. Đề bài Thực hành (Two-Step Challenge)
 
-Bài tập này gồm **2 bước tương tác liên hoàn** giúp bạn cảm nhận rõ nét cơ chế Quality Gate hoạt động:
+Bài tập này gồm **2 bước tương tác liên tiếp** giúp bạn cảm nhận rõ nét cơ chế Quality Gate hoạt động:
 
 ```
 [ Bước A: Viết code không kèm test ] ➔ [ CI Báo Đỏ Fail-Fast ❌ ]
@@ -49,10 +49,12 @@ Bài tập này gồm **2 bước tương tác liên hoàn** giúp bạn cảm n
 2. Kéo xuống cuối file và thêm một hàm tiện ích mới:
    ```javascript
    function formatArticleSlug(title) {
-     if (!title) return ''
-     return String(title).toLowerCase().trim().replace(/\s+/g, '-')
-   }
-   exports.formatArticleSlug = formatArticleSlug
+    if (title === null) return ''
+    if (typeof title !== 'string') return ''
+    if (!title.trim()) return ''
+    return title.trim().toLowerCase().replace(/\s+/g, '-')
+  }
+  exports.formatArticleSlug = formatArticleSlug
    ```
 3. Nhấn **Commit changes...** với thông điệp:  
    `feat(lib): add formatArticleSlug helper without tests`
@@ -65,7 +67,7 @@ Bài tập này gồm **2 bước tương tác liên hoàn** giúp bạn cảm n
 ---
 
 ### 🟢 Bước B: Khắc phục & Vượt qua Quality Gate
-Bây giờ, bạn sẽ đóng vai trò là một kỹ sư chuyên nghiệp, viết bổ sung test case để "cứu" pipeline!
+Bây giờ, bạn sẽ đóng vai trò là một kỹ sư chuyên nghiệp, viết bổ sung test case để sửa pipeline.
 
 1. Mở file `tests/unit/lib.test.js`.
 2. Kéo xuống cuối file và thêm khối kiểm thử sau:
