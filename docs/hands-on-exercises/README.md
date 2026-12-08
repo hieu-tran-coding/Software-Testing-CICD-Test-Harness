@@ -56,7 +56,7 @@ Vì lý do bảo mật, GitHub mặc định vô hiệu hóa Workflows trên cá
 ### Bước 3: Mở trình soạn thảo trực tuyến & Thực hành
 1. Quay lại tab **Code**.
 2. Nhấn phím `.` (dấu chấm) trên bàn phím để mở **GitHub Web Editor (VS Code in Browser)** ngay trên trình duyệt.
-3. Chọn một trong 3 bài tập bên dưới để bắt đầu:
+3. Thực hiện lần lượt cả 3 bài tập bên dưới:
    - [Đến Đề bài Bài tập 1 ➔](./exercise-1-jest-unit-test.md)
    - [Đến Đề bài Bài tập 2 ➔](./exercise-2-supertest-api.md)
    - [Đến Đề bài Bài tập 3 ➔](./exercise-3-cicd-quality-gate.md)
@@ -73,6 +73,79 @@ Sau khi pipeline thực thi xong (~90 giây cho các bước test), bạn có th
    - `unit-test-report`: Tệp JUnit XML `jest-unit.xml` ghi nhận chi tiết 31 test cases.
    - `api-test-report`: Tệp JUnit XML `jest-api.xml` ghi nhận 15 test cases API.
    - `coverage-report`: Báo cáo độ bao phủ mã nguồn dạng HTML (mở file `index.html` trong trình duyệt).
+
+---
+
+## 📦 Quy định Đóng gói & Nộp bài Thực hành (Submission Guidelines)
+
+Sau khi thực hiện lần lượt **cả 3 bài tập** trên repository fork cá nhân, các bạn sinh viên đóng gói toàn bộ minh chứng theo đúng quy chuẩn dưới đây để nộp bài:
+
+### 1. Quy ước đặt tên file nén
+- **Tên file bắt buộc:** `<MSSV>-CICD.zip` (hoặc `<MSSV>-CI-CD.zip`).
+- **Ví dụ:** `23120233-CICD.zip`
+- ⚠️ *Lưu ý kỹ thuật:* Hệ điều hành (Windows/macOS/Linux) không cho phép dùng ký tự `/` trong tên tệp, vì vậy các bạn **không** đặt tên chứa dấu `/` (như `MSSV-CI/CD.zip`) mà hãy viết liền `CICD` hoặc dùng dấu gạch nối `CI-CD`.
+
+### 2. Cấu trúc các thành phần cần có bên trong file `.zip`
+
+```text
+<MSSV>-CICD.zip
+├── submission-info.txt              # Thông tin sinh viên, link repo fork & 4 link CI runs
+├── screenshots/
+│   ├── ex1-unit-test-pass.png       # Ảnh chụp từ Bài 1: Job Unit Tests Pass
+│   ├── ex2-api-test-pass.png        # Ảnh chụp từ Bài 2: Job API Tests Pass
+│   ├── ex3a-quality-gate-fail.png   # Ảnh chụp từ Bài 3 (Bước A): Pipeline báo Đỏ (Fail-Fast)
+│   └── ex3b-final-pass-summary.png  # Ảnh chụp từ Bài 3 (Bước B): Pipeline Xanh + Coverage Summary
+└── reports/
+    ├── jest-unit.xml                # Tải từ artifact unit-test-report (sau Bài 3 Bước B)
+    └── jest-api.xml                 # Tải từ artifact api-test-report (sau Bài 3 Bước B)
+```
+
+### 3. Bảng hướng dẫn chi tiết: Chụp ảnh & Tải XML ở Bài tập nào?
+
+Vì quy trình thực hành gồm **3 bài tập (4 lượt commit chạy CI)**, bảng dưới đây chỉ rõ minh chứng cần lấy ở từng bước:
+
+| Lượt chạy CI | Bạn vừa làm gì? | Ảnh cần chụp (`screenshots/`) | File XML cần tải (`reports/`) |
+|---|---|---|---|
+| **Bài 1** (`Ex 1`) | Thêm test case biên trong `tests/unit/lib.test.js` | **`ex1-unit-test-pass.png`**: Chụp trang **Summary** hoặc log step *Run Task C-1* thấy Job `Unit Tests` xanh (✅, 32+ tests passed). | *(Có thể tải `jest-unit.xml` ở đây hoặc gộp tải một lần sau Bài 3 Bước B)* |
+| **Bài 2** (`Ex 2`) | Sửa/bổ sung assertion trong `tests/api/api.test.js` | **`ex2-api-test-pass.png`**: Chụp trang **Summary** hoặc log step *Run Task C-2* thấy Job `API Tests` xanh (✅, 15/15 tests passed). | *(Có thể tải `jest-api.xml` ở đây hoặc gộp tải một lần sau Bài 3 Bước B)* |
+| **Bài 3 - Bước A** (`Ex 3A`) | Thêm hàm mới vào `lib.js` **chưa có test** | **`ex3a-quality-gate-fail.png`**: Chụp trang **Summary** thấy Job `Unit Tests` báo **Đỏ ❌** (lỗi rớt coverage `< 80%`) và các job sau bị skip. | ❌ **Không tải ở bước này** (vì `Unit Tests` fail nên Job `API Tests` bị skip, không có `jest-api.xml` mới). |
+| **Bài 3 - Bước B** (`Ex 3B`) | Viết bù unit test cho hàm mới trong `tests/unit/lib.test.js` | **`ex3b-final-pass-summary.png`**: Chụp trang **Summary** lượt chạy cuối thấy cả `Unit Tests` & `API Tests` xanh (✅) kèm bảng **Jest Unit Test & Coverage Summary**. | ✅ **Tải cả 2 file tại đây:** `jest-unit.xml` (đã gồm test của Ex 1 & Ex 3) và `jest-api.xml` (đã gồm test của Ex 2). |
+
+> 💡 **Mẹo tiết kiệm thời gian:** Khi làm nối tiếp 3 bài trên cùng 1 nhánh fork, lượt chạy Pass cuối cùng sau **Bài 3 - Bước B** sẽ tự động chạy lại toàn bộ cả Unit Tests lẫn API Tests trên phiên bản code đầy đủ nhất. Do đó, bạn chỉ cần tải **`jest-unit.xml`** và **`jest-api.xml`** **một lần duy nhất** ở lượt chạy **Bài 3 - Bước B** là đủ cho cả 3 bài!
+
+### 4. Hướng dẫn từng bước cách tải file XML trên GitHub Actions
+
+Rất nhiều bạn nhầm lẫn giữa trang *Job log* (màn hình đen) và trang *Run Summary*. Để tải được file XML, bạn làm theo đúng 5 bước sau:
+
+1. **Đăng nhập GitHub:** Đảm bảo bạn đang **đăng nhập tài khoản GitHub** trên trình duyệt (nếu chưa đăng nhập, GitHub sẽ khóa nút bấm tải Artifacts).
+2. **Mở lượt chạy Pass cuối cùng:** Vào tab **Actions** trên repo fork $\rightarrow$ bấm vào tiêu đề commit của lượt chạy **Bài 3 - Bước B** (biểu tượng dấu tích xanh ✅).
+3. **Mở trang Summary:** Đảm bảo bạn đang ở mục **Summary** trên thanh menu bên trái (nếu lỡ bấm vào xem log của `Unit Tests`, hãy bấm lại chữ **Summary** ở góc trên bên trái).
+4. **Cuộn xuống cuối trang:** Kéo chuột xuống tận cùng trang Summary tới mục **Artifacts** (nằm ngay dưới bảng *Jest Unit Test & Coverage Summary*).
+5. **Tải và giải nén 2 file XML:**
+   - Bấm vào tên **`unit-test-report`** $\rightarrow$ trình duyệt tải về tệp `unit-test-report.zip` $\rightarrow$ giải nén để lấy tệp **`jest-unit.xml`** và bỏ vào thư mục `reports/`.
+   - Bấm vào tên **`api-test-report`** $\rightarrow$ trình duyệt tải về tệp `api-test-report.zip` $\rightarrow$ giải nén để lấy tệp **`jest-api.xml`** và bỏ vào thư mục `reports/`.
+
+### 5. Mẫu nội dung tệp `submission-info.txt`
+
+Các bạn tạo tệp `submission-info.txt` (hoặc `submission.md`) theo mẫu sau:
+
+```text
+Họ và tên: Nguyễn Văn A
+MSSV: 2312xxxx
+GitHub Fork URL: https://github.com/<username>/realworld
+
+Danh sách lượt chạy GitHub Actions đã hoàn thành:
+- Bài 1 (Jest Unit Test - Pass): https://github.com/<username>/realworld/actions/runs/<run_id_ex1>
+- Bài 2 (SuperTest API Test - Pass): https://github.com/<username>/realworld/actions/runs/<run_id_ex2>
+- Bài 3A (Quality Gate Fail-Fast - Fail): https://github.com/<username>/realworld/actions/runs/<run_id_ex3a>
+- Bài 3B (Quality Gate Recovery - Pass): https://github.com/<username>/realworld/actions/runs/<run_id_ex3b>
+```
+
+### 6. Tiêu chí nghiệm thu (Pass Criteria)
+- Hoàn thành **đầy đủ cả 3 bài tập (Bài 1, Bài 2 và Bài 3)**.
+- Có đủ **4 ảnh chụp màn hình** đúng theo từng bước (`ex1`, `ex2`, `ex3a` fail có chủ đích, `ex3b` pass cuối cùng).
+- Có đủ **2 tệp XML** (`reports/jest-unit.xml` và `reports/jest-api.xml`) tải từ GitHub Actions Artifacts.
+- Có tệp `submission-info.txt` kèm đầy đủ link fork và 4 link Actions runs, đóng gói gọn gàng trong file `<MSSV>-CICD.zip`.
 
 ---
 
