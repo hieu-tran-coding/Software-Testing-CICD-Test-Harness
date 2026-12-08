@@ -462,7 +462,7 @@ ul, p, li { font-size: 20.5px; line-height: 1.5; }
 
 | Video Thực Nghiệm Trực Quan | Mã QR Mobile Quét Nhanh |
 | :--- | :---: |
-| <span style="font-size:22.5px; font-weight:700;">[Video 1: Cơ Sở Lý Thuyết & Kiến Trúc Tổng Thể](https://drive.google.com/file/d/13pjwDisbNMdks_shLDick7uwYZ4-8C1q/view?usp=sharing)</span> | ![w:90](https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2F13pjwDisbNMdks_shLDick7uwYZ4-8C1q%2Fview%3Fusp%3Dsharing)<br>*Quét xem ngay* |
+| <span style="font-size:22.5px; font-weight:700;">[Video 1: Cơ Sở Lý Thuyết & Kiến Trúc Tổng Thể](https://drive.google.com/file/d/1maoSZVYqDA-1m1OwBd68fe7zXb9Ela8J/view?usp=sharing)</span> | ![w:90](https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2F1maoSZVYqDA-1m1OwBd68fe7zXb9Ela8J%2Fview%3Fusp%3Dsharing)<br>*Quét xem ngay* |
 | <span style="font-size:22.5px; font-weight:700;">[Video 2: Thực Nghiệm Phân Hệ GitHub Actions CI Pipeline](https://drive.google.com/file/d/1OO2DmSEiVwyk-Jcb2RpwqcTHhs9janmp/view?usp=sharing)</span> | ![w:90](https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2F1OO2DmSEiVwyk-Jcb2RpwqcTHhs9janmp%2Fview%3Fusp%3Dsharing)<br>*Quét xem ngay* |
 | <span style="font-size:22.5px; font-weight:700;">[Video 3: Thực Nghiệm Phân Hệ Jenkins Test Harness](https://drive.google.com/drive/folders/1sEgVaQWbD3vBH5v1CqjRAnmRobgyLsJD?usp=sharing)</span> | ![w:90](https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1sEgVaQWbD3vBH5v1CqjRAnmRobgyLsJD%3Fusp%3Dsharing)<br>*Quét xem ngay* |
 
